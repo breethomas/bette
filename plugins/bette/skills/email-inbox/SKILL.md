@@ -46,7 +46,7 @@ Read these first:
 Delegate the search to a sub-agent using the Agent tool (`subagent_type: general-purpose`). The sub-agent should:
 
 1. Query Superhuman with `query_email_and_calendar` for starred + unread mail (exclude promotions/social/updates categories), maxResults 30
-2. If Superhuman is unavailable, fall back to Gmail `gmail_search_messages` with query `is:starred OR (is:unread -category:promotions -category:social -category:updates)`
+2. If Superhuman is unavailable, fall back to Gmail `gmail_search_messages` with query `in:inbox AND (is:starred OR (is:unread -category:promotions -category:social -category:updates))`. Keep `in:inbox`: without it, archived-but-unread mail comes back in every triage
 3. For each result, extract: messageId, threadId, subject, from, to, date, snippet (first 200 chars), labels
 4. Return a structured numbered list with clear field labels
 
